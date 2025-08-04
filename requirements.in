@@ -1,6 +1,4 @@
 FastAPI
-paddlepaddle
-paddleocr
 uvicorn
 python-multipart
 requests

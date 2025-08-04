@@ -19,7 +19,7 @@ ocr = PaddleOCR(use_angle_cls=True, lang=OCR_LANGUAGE)
 def predict_by_path(image_path: str):
     result = ocr.ocr(image_path, cls=True)
     restfulModel = RestfulModel(
-        resultcode=200, message="Success", data=result, cls=OCRModel)
+        resultcode=200, message="Success", data=[x.json for x in result], cls=OCRModel)
     return restfulModel
 
 
@@ -28,7 +28,7 @@ def predict_by_base64(base64model: Base64PostModel):
     img = base64_to_ndarray(base64model.base64_str)
     result = ocr.ocr(img=img, cls=True)
     restfulModel = RestfulModel(
-        resultcode=200, message="Success", data=result, cls=OCRModel)
+        resultcode=200, message="Success", data=[x.json for x in result], cls=OCRModel)
     return restfulModel
 
 
@@ -41,8 +41,8 @@ async def predict_by_file(file: UploadFile):
         file_data = file.file
         file_bytes = file_data.read()
         img = bytes_to_ndarray(file_bytes)
-        result = ocr.ocr(img=img, cls=True)
-        restfulModel.data = result
+        result = ocr.predict(input=img)
+        restfulModel.data = [x.json for x in result]
     else:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -59,8 +59,8 @@ async def predict_by_url(imageUrl: str):
     if image_bytes.startswith(b"\xff\xd8\xff") or image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):  # 只处理常见格式图片 (jpg / png)
         restfulModel.resultcode = 200
         img = bytes_to_ndarray(image_bytes)
-        result = ocr.ocr(img=img, cls=True)
-        restfulModel.data = result
+        result = ocr.predict(input=img)
+        restfulModel.data = [x.json for x in result]
         restfulModel.message = "Success"
     else:
         raise HTTPException(

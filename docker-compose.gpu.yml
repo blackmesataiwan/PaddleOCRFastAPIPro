@@ -1,0 +1,21 @@
+services:
+
+  PaddleOCR:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    container_name: paddle_ocr_api
+    image: paddleocrfastapipro:gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - TZ=Asia/Taipei
+      - OCR_LANGUAGE=chinese_cht
+    ports:
+    - "8000:8000"
+    restart: unless-stopped
