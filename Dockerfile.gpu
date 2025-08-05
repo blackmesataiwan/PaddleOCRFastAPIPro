@@ -36,4 +36,4 @@ RUN uv pip install --system --no-cache-dir paddlepaddle-gpu==3.0.0 -i https://ww
 COPY . /app
 
 # 启动命令
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--workers", "2", "--log-config", "./log_conf.yaml"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--log-config", "./log_conf.yaml"]
